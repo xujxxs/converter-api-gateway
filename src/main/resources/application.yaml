@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+          - id: flow-manager-route
+            uri: lb://flow-manager
+            predicates:
+              - Path=/api/v1/converter/**
+            filters:
+              - StripPrefix=0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL}
+
