@@ -1,6 +1,12 @@
 spring:
   application:
     name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://${KEYCLOAK_URL}/realms/converter
+          jwk-set-uri: http://${KEYCLOAK_URL}/realms/converter/protocol/openid-connect/certs
   cloud:
     gateway:
       server:
